@@ -135,6 +135,34 @@ button{font-family:inherit;cursor:pointer}
 .beta-notes li{margin-bottom:6px}
 .beta-notes li:last-child{margin-bottom:0}
 
+.mobile-bridge{
+  background:linear-gradient(135deg,rgba(101,230,255,.10),rgba(241,123,232,.07) 60%,rgba(10,18,34,.92));
+  border:1px solid rgba(101,230,255,.32);
+  border-radius:18px;
+  padding:20px 22px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.mobile-bridge h3{margin:0 0 4px;font-size:16px;color:var(--text)}
+.mobile-bridge p{margin:0;font-size:13px;color:var(--muted);max-width:560px}
+.mobile-bridge .bridge-url{display:inline-block;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--cyan)}
+.bridge-actions{display:flex;gap:10px;flex-wrap:wrap}
+.bridge-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  border:1px solid rgba(101,230,255,.38);background:rgba(6,12,24,.7);color:var(--cyan);
+  transition:.2s;cursor:pointer;
+}
+.bridge-btn:hover{background:#65e6ff1a}
+.bridge-btn.primary{background:linear-gradient(110deg,#61e3ff,#39bce9);color:#06111d;border:0}
+.mobile-exe-hint{display:none;margin:10px 0 0;font-size:12px;color:#9eb5ca}
+body.is-mobile .mobile-exe-hint{display:block}
+body.is-mobile .mobile-bridge{border-color:rgba(101,230,255,.55);box-shadow:0 10px 36px rgba(32,185,237,.16)}
+
 .story{max-width:760px;margin:auto;text-align:center}
 .story blockquote{margin:28px 0;color:#d9e9f5;font-size:clamp(21px,3vw,30px);line-height:1.4;letter-spacing:-.025em}
 .story .signature{color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
@@ -333,6 +361,19 @@ button{font-family:inherit;cursor:pointer}
         <p>Descarga el receptor oficial de Orbix Mouse para Windows 10 u 11. Funciona de forma portátil, inicia escuchando automáticamente y no requiere cuentas ni registro.</p>
       </div>
 
+      <div class="mobile-bridge" id="mobileBridge">
+        <div>
+          <h3>¿Estás viendo esta página desde tu celular?</h3>
+          <p>El receptor se instala en tu computadora Windows. Envíate este enlace en un toque por WhatsApp, Telegram o correo para abrirlo en tu PC:</p>
+          <span class="bridge-url">novafer-universe.github.io/orbix-mouse/#descargar</span>
+        </div>
+        <div class="bridge-actions">
+          <button class="bridge-btn primary" type="button" id="shareToPc">Enviar a mi PC ↗</button>
+          <a class="bridge-btn" href="mailto:?subject=Descargar%20Orbix%20Receiver%20para%20Windows&amp;body=Abre%20este%20enlace%20en%20tu%20PC%20Windows%20para%20descargar%20OrbixReceiver_v2_TLS.exe%3A%0Ahttps%3A%2F%2Fnovafer-universe.github.io%2Forbix-mouse%2F%23descargar">Enviar a mi correo</a>
+          <button class="bridge-btn" type="button" id="copyPageUrl">Copiar enlace</button>
+        </div>
+      </div>
+
       <div class="download-grid">
         <article class="dl-card featured">
           <div>
@@ -361,6 +402,7 @@ button{font-family:inherit;cursor:pointer}
             <a class="button primary" href="https://github.com/novafer-universe/novafer-universe.github.io/releases/latest/download/OrbixReceiver_v2_TLS.exe" rel="noopener noreferrer">
               Descargar OrbixReceiver_v2_TLS.exe <span aria-hidden="true">↓</span>
             </a>
+            <p class="mobile-exe-hint">Este archivo <code>.exe</code> es para tu PC Windows — usa <strong>Enviar a mi PC</strong> arriba para abrir este enlace en tu computadora.</p>
           </div>
         </article>
 
@@ -409,6 +451,11 @@ button{font-family:inherit;cursor:pointer}
 </footer>
 
 <script>
+const RECEIVER_PAGE_URL = "https://novafer-universe.github.io/orbix-mouse/#descargar";
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  document.body.classList.add("is-mobile");
+}
+
 document.getElementById("copyHash")?.addEventListener("click", async function(){
   const code = document.getElementById("sha256")?.textContent?.trim();
   if(!code) return;
@@ -418,6 +465,39 @@ document.getElementById("copyHash")?.addEventListener("click", async function(){
     setTimeout(()=>{ this.textContent = "Copiar SHA-256"; }, 1800);
   }catch(_){
     this.textContent = "Selecciona el código";
+  }
+});
+
+document.getElementById("copyPageUrl")?.addEventListener("click", async function(){
+  try{
+    await navigator.clipboard.writeText(RECEIVER_PAGE_URL);
+    this.textContent = "Enlace copiado ✓";
+    setTimeout(()=>{ this.textContent = "Copiar enlace"; }, 1800);
+  }catch(_){
+    this.textContent = "Copia la barra URL";
+  }
+});
+
+document.getElementById("shareToPc")?.addEventListener("click", async function(){
+  const shareData = {
+    title: "Orbix Receiver para Windows",
+    text: "Abre este enlace en tu PC Windows para descargar OrbixReceiver_v2_TLS.exe:",
+    url: RECEIVER_PAGE_URL
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (_) {
+      return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(RECEIVER_PAGE_URL);
+    this.textContent = "Enlace copiado ✓";
+    setTimeout(()=>{ this.textContent = "Enviar a mi PC ↗"; }, 1800);
+  } catch (_) {
+    window.location.href = "mailto:?subject=" + encodeURIComponent(shareData.title) + "&body=" + encodeURIComponent(shareData.text + "\n" + shareData.url);
   }
 });
 </script>
