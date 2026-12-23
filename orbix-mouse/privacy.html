@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="Política de Privacidad de Orbix Mouse (com.novafer.orbixmousereborn) por Novafer Studio.">
+<title>Política de Privacidad — Orbix Mouse</title>
+<style>
+:root{
+  --bg:#070b16;
+  --panel:#0d1526;
+  --cyan:#65e6ff;
+  --text:#edf7ff;
+  --muted:#9aadc2;
+  --line:rgba(151,197,225,.15);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,rgba(28,106,151,.16),transparent 40%),var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  line-height:1.68;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(820px,calc(100% - 36px));margin:0 auto;padding:42px 0 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:32px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--text)}
+.card{background:linear-gradient(155deg,#101c2e,#0a1221);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:24px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}
+h2{font-size:20px;margin:26px 0 8px;color:var(--text)}
+h3{font-size:16px;margin:18px 0 6px;color:#cde9fa}
+p,li{color:var(--muted);font-size:14.5px}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+.meta{font-size:12.5px;color:#829bb3;margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;color:#cde9fa;background:#060c18;padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.divider{height:1px;background:var(--line);margin:28px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">← ORBIX <span style="color:var(--cyan)">MOUSE</span></a>
+    <span class="meta">Novafer Studio · Novafer Universe</span>
+  </header>
+
+  <section class="card">
+    <h1>Política de Privacidad</h1>
+    <p class="meta">Última actualización: 21 de diciembre de 2026 · Aplicación: <code>com.novafer.orbixmousereborn</code> · Contacto: <a href="mailto:novafer.oficial@gmail.com">novafer.oficial@gmail.com</a></p>
+
+    <h2>Versión en Español</h2>
+
+    <h3>1. Resumen</h3>
+    <p><strong>Orbix Mouse</strong> convierte tu teléfono Android en un controlador inalámbrico para tu computadora Windows dentro de tu propia red Wi-Fi local. <strong>No recopilamos, vendemos, compartimos ni enviamos tus datos personales a servidores externos.</strong></p>
+
+    <h3>2. Datos procesados únicamente en tu red local</h3>
+    <ul>
+      <li><strong>Comunicación en red local (LAN):</strong> la app descubre y se conecta directamente a <code>Orbix Receiver</code> en tu PC usando tu red Wi-Fi local (TCP 5050 cifrado con TLS 1.2/1.3 y UDP 5051 con paquetes autenticados HMAC-SHA256).</li>
+      <li><strong>Credenciales locales de emparejamiento:</strong> tras verificar el código de 6 dígitos (SAS), se guarda un token aleatorio y la huella del certificado TLS exclusivamente en tus dispositivos (cifrado con Android Keystore en Android y protegido con Windows DPAPI en Windows).</li>
+      <li><strong>Cápsula de escritura:</strong> el texto que decides enviar a tu PC viaja cifrado por TLS dentro de tu red local y no se almacena ni se envía a terceros.</li>
+      <li><strong>Preferencias locales:</strong> la app recuerda localmente si completaste la guía, tu ajuste de sensibilidad y, opcionalmente, la última IP local introducida manualmente.</li>
+    </ul>
+
+    <h3>3. Datos que NO recopilamos</h3>
+    <p>Orbix Mouse no incluye publicidad, analíticas de terceros, rastreadores, cuentas en la nube, telemetría remota ni solicita acceso a contactos, cámara, micrófono, fotos o ubicación GPS.</p>
+
+    <h3>4. Permisos de Android</h3>
+    <p><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> y <code>CHANGE_WIFI_MULTICAST_STATE</code> se utilizan exclusivamente para descubrir y comunicarse con <code>Orbix Receiver</code> en tu red Wi-Fi local.</p>
+
+    <h3>5. Eliminación de datos</h3>
+    <p>Puedes borrar todas las credenciales locales en cualquier momento pulsando <strong>Desvincular PC</strong> en Android o desinstalando la aplicación, y en Windows pulsando <strong>Revocar dispositivos</strong> o eliminando <code>%LOCALAPPDATA%\OrbixMouse</code>.</p>
+
+    <div class="divider"></div>
+
+    <h2>English Version</h2>
+
+    <h3>1. Summary</h3>
+    <p><strong>Orbix Mouse</strong> turns your Android smartphone into a wireless controller for your Windows PC over your local Wi-Fi network. <strong>We do not collect, sell, share, or transmit personal data to external servers.</strong></p>
+
+    <h3>2. Data processed strictly on your local network</h3>
+    <ul>
+      <li><strong>Local network communication (LAN):</strong> the app discovers and connects directly to <code>Orbix Receiver</code> on your PC over local Wi-Fi (TCP 5050 encrypted with TLS 1.2/1.3 and UDP 5051 authenticated with HMAC-SHA256).</li>
+      <li><strong>Local pairing credentials:</strong> after confirming the 6-digit Short Authentication String (SAS), a random device token and TLS certificate fingerprint are stored strictly on your devices (encrypted with Android Keystore on Android and protected with Windows DPAPI on Windows).</li>
+      <li><strong>Writing Capsule text:</strong> text you send to your PC travels over your local TLS connection directly to your computer and is never logged or shared with third parties.</li>
+      <li><strong>Local preferences:</strong> onboarding state, sensitivity preferences, and optional manual LAN IP are stored locally on your device.</li>
+    </ul>
+
+    <h3>3. Data we do NOT collect</h3>
+    <p>Orbix Mouse contains no ads, third-party analytics, tracking SDKs, cloud accounts, remote telemetry, or access to contacts, camera, microphone, photos, or GPS location.</p>
+
+    <h3>4. Android permissions</h3>
+    <p><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>, and <code>CHANGE_WIFI_MULTICAST_STATE</code> are used solely to discover and communicate with <code>Orbix Receiver</code> on your local Wi-Fi network.</p>
+
+    <h3>5. Data deletion &amp; contact</h3>
+    <p>Delete local credentials anytime via <strong>Desvincular PC</strong> in Android (or uninstalling the app) and <strong>Revocar dispositivos</strong> in Windows (or removing <code>%LOCALAPPDATA%\OrbixMouse</code>). Contact: <a href="mailto:novafer.oficial@gmail.com">novafer.oficial@gmail.com</a>.</p>
+  </section>
+</main>
+</body>
+</html>
